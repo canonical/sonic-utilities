@@ -114,6 +114,7 @@ setup(
     },
     scripts=[
         'scripts/aclshow',
+        'scripts/arista_7060_prefdl_gen.py',
         'scripts/asic_config_check',
         'scripts/boot_part',
         'scripts/buffershow',
@@ -282,6 +283,7 @@ setup(
         'wheel'
     ],
     tests_require = [
+        'scapy',
         'pyfakefs',
         'responses',
         'pytest',
@@ -290,6 +292,7 @@ setup(
     ],
     extras_require = {
         'testing': [
+            'scapy',
             'pyfakefs',
             'responses',
             'pytest',
