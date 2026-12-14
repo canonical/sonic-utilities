@@ -240,7 +240,7 @@ def main():
         support_eeprom_db = False
 
     # Currently, kvm does not support eeprom
-    platforms_without_eeprom = ['.*kvm.*']
+    platforms_without_eeprom = ['.*kvm.*', '.*qemu.*']
     if any(re.match(p, platform) for p in platforms_without_eeprom):
         print('Platform {} does not support EEPROM'.format(platform))
         return errno.ENODEV

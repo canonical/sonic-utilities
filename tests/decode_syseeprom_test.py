@@ -211,6 +211,15 @@ CRC-32               0xFE        4  0xAC518FB3
         ret = decode_syseeprom.main()
         assert ret == errno.ENODEV
 
+    @mock.patch('os.geteuid', lambda: 0)
+    @mock.patch('sonic_py_common.device_info.get_platform', lambda: 'arm64-qemu_armv8a-r0')
+    @mock.patch.object(sys, 'argv', ["decode-syseeprom"])
+    @mock.patch('decode_syseeprom.read_and_print_eeprom')
+    @mock.patch('decode_syseeprom.read_eeprom_from_db')
+    def test_support_platforms_no_eeprom_arm64_qemu(self, mockDbBased, mockNotDbBased):
+        ret = decode_syseeprom.main()
+        assert ret == errno.ENODEV
+
     def test_instantiate_eeprom_object(self):
         """Test instantiate_eeprom_object to cover lazy import of sonic_platform"""
         eeprom = decode_syseeprom.instantiate_eeprom_object()
